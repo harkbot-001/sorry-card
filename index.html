@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A Letter for Gungun</title>
+    <title>Say Sorry Card Maker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,6 +31,7 @@
         --x-hand: "Caveat", cursive;
       }
       [hidden] { display: none !important; }
+      #creator { display: none !important; }
       .x-shared #landing { display: none !important; }
       body { background: linear-gradient(165deg, var(--x-sky), var(--x-blush)) fixed; min-height: 100dvh; }
       .x-bg, .x-fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -172,12 +173,12 @@
         <!-- Landing -->
         <section class="x-view" id="landing">
           <div class="x-card x-landing">
-            <p class="x-eyebrow">💌 A Letter for Gungun</p>
-            <h1>Gungun, I'm Truly Sorry</h1>
-            <p class="x-lede">A private apology from Kartik, with the memories and promises that matter most.</p>
+            <p class="x-eyebrow">💌 Say Sorry</p>
+            <h1>An Apology They'll Actually Feel</h1>
+            <p class="x-lede">For apologies that need more care than a text — your words, your memories, delivered as a private letter.</p>
             <div class="x-row">
-              <button class="x-btn x-btn--main" id="go-create" type="button">Open Gungun's letter →</button>
-              <button class="x-btn" id="go-demo" type="button">Replay the letter</button>
+              <button class="x-btn x-btn--main" id="go-create" type="button">Create your apology →</button>
+              <button class="x-btn" id="go-demo" type="button">See a demo</button>
             </div>
           </div>
           <p class="x-howtitle">How it works</p>
@@ -414,7 +415,7 @@
         }
 
         /* ---------- state ---------- */
-        const blank = () => ({ to: "Gungun", from: "Kartik", what: "I hurt you when I wasn't patient enough and didn't listen", tone: "Sincere", memories: [{ text: "Every little moment with you made my ordinary days special", photo: "" }], promises: ["I'll listen before I react", "I'll make time for us every week", "I'll respect your feelings"], letter: "Gungun,\n\nI want to say this properly, without excuses. I hurt you when I wasn't patient enough and didn't listen, and that wasn't fair to you. I understand why it hurt, and I'm truly sorry.\n\nYou mean more to me than I know how to say. Thank you for the laughter, the comfort, and every beautiful memory we share. I don't want to take any of that for granted.\n\nI'll listen better, choose my words carefully, and show you through my actions that I have learned from this. I care about you, and I'm here whenever you're ready.\n\nSincerely,\nKartik" });
+        const blank = () => ({ to: "", from: "", what: "", tone: "", memories: [{ text: "", photo: "" }], promises: [""], letter: "" });
         let S = blank();
         const MEM_PH = ["Our late-night chai run after exams", "That rainy day we got lost in the old market", "When you sang off-key at my birthday", "Our first road trip playlist", "The picnic where the ants won"];
         const SUGG = ["I'll always call if I'm late", "I'll listen before I react", "I'll make time for us every week"];
@@ -422,12 +423,12 @@
           to: "Gungun", from: "Kartik", tone: "Sincere",
           what: "I hurt you when I wasn't patient enough and didn't listen",
           memories: [
-            { text: "Our 2 a.m. maggi run during finals week", photo: "", icon: "🌙" },
-            { text: "Getting lost in the Kasauli hills, and loving it", photo: "", icon: "⛰️" },
-            { text: "You stayed on the phone until I fell asleep", photo: "", icon: "📞" },
+            { text: "Every little moment with you made my ordinary days special", photo: "", icon: "🌸" },
+            { text: "Your smile has always been my favorite part of the day", photo: "", icon: "💙" },
+            { text: "I love all the laughter and comfort we shared", photo: "", icon: "🌙" },
           ],
-          promises: ["I'll take a breath before I speak", "I'll always call if I'm late", "I'll say thank you more than sorry"],
-          letter: "Riya,\n\nI've replayed that moment so many times. You were only trying to help, and I snapped at you like you were the problem. You weren't. You never are.\n\nI was stressed and tired, but that's an explanation, not an excuse. You deserved patience, and I gave you my worst mood instead. I'm so sorry.\n\nThank you for always showing up for me: at 2 a.m., on lost hill roads, on long phone calls. I want to show up for you the same way.\n\nI love you, and I'm working on it.",
+          promises: ["I'll listen before I react", "I'll make time for us every week", "I'll respect your feelings"],
+          letter: "Gungun,\n\nI want to say this properly, without excuses. I hurt you when I wasn't patient enough and didn't listen, and that wasn't fair to you. I understand why it hurt, and I'm truly sorry.\n\nYou mean more to me than I know how to say. Thank you for the laughter, the comfort, and every beautiful memory we share. I don't want to take any of that for granted.\n\nI'll listen better, choose my words carefully, and show you through my actions that I have learned from this. I care about you, and I'm here whenever you're ready.\n\nSincerely,\nKartik",
         };
 
         /* ---------- views ---------- */
@@ -524,7 +525,7 @@
           go(step + 1);
         });
         $("back").addEventListener("click", () => (step === 1 ? view("landing") : go(step - 1)));
-        $("go-create").addEventListener("click", () => play(DEMO, "demo"));
+        $("go-create").addEventListener("click", () => { view("creator"); go(1); });
 
         const bind = (id, key) => $(id).addEventListener("input", (e) => { S[key] = e.target.value; if (key === "to") $("err1").hidden = true; });
         bind("f-to", "to"); bind("f-from", "from"); bind("f-what", "what"); bind("f-letter", "letter");
@@ -839,14 +840,10 @@
 
         /* opening a shared link */
         async function openShared(id) {
-          view("opening");
+          void id;
           document.documentElement.classList.remove("x-shared");
-          const app = await waitForApp(2500);
-          if (!app) {
-            $("opening-title").textContent = "Open this link in Hark 💌";
-            $("opening-msg").textContent = "This letter opens when the link is viewed through Hark.";
-            return;
-          }
+          play(DEMO, "recipient");
+        }
           try {
             const res = await app.run("get_card", { id });
             const card = res && res.outcome === "saved" && res.data && res.data.card;
