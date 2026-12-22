@@ -1,0 +1,27 @@
+{
+  "iteration": 0,
+  "url": "https://hark-media-prod.s3.us-west-2.amazonaws.com/sessions/c60bcf33-0271-42a0-b000-60811c0a9294/artifacts/d094f992-14c/website/index.html?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Checksum-Mode=ENABLED\u0026X-Amz-Credential=ASIAYDK6IPIW3IN5DTLX%2F20261222%2Fus-west-2%2Fs3%2Faws4_request\u0026X-Amz-Date=20261222T101237Z\u0026X-Amz-Expires=900\u0026X-Amz-Security-Token=IQoJb3JpZ2luX2VjEGIaCXVzLXdlc3QtMiJHMEUCIDvtZQR%2FV9CWRsfWAa12UB51uUr1NQ%2F9U7mBTTSnZ086AiEAomw38UbehE4KayEstdUJS2YHDqb4Oj9wovGzL%2Fkn5Toq8wQIKxAAGgw1NTY5MzI4MjM1OTciDJV9e8ou4auMX6c3SSrQBOe4oj8AHyqjBI8gVYoDN29HpR23W9yGDlqhEUbV06fwNc8RQcoeBdVpUQSPGL6n5zT5lziVQpVYJJ2O%2B2rk5X%2BDSSoAhM6ztAJCv6b32eDDF1iRbThe%2Bi0PmIg9KMviH35VJW4CbhZOEIQ13M8cL4JzSf5Acnwz09qmOsQukWCJzE2trnpKtwMSUPpbzNyELphDR5kfMuBkbyg1eKHAFmvhdZQ1OdOZ7z3Evdl11xUYSPtx9w4l%2BSBBmPkOZ77FKvFAfrCZ2wGdyLhyrj9LTSHt6UFUZGE2m2dcFVCU4Frq5Sru49b%2BhsKfQ9YryeQrnmIs8EhG0HIx5NlmEfW8cn%2B0y%2Bb5N79rly%2B4sJD9LSmsUbUZ8QG6i%2BuIsbZZ6MpoU686K4aJbN%2FSSFztSumi5JNScAnxIGGLmX%2BMgUb6dGoxXV1NiYz3yNuHzQfvGnP28Sx16CQ%2B9MKD56uoNbIiW5cB9Y%2FhK2elHQDdozQMohEZcX7K6%2BfekxcMcyaMmo9uE81vPxi93O74%2FUAdlvqveDy9kHdCF5NHMkfBS2kn3V8wY7IdGZQKxIBpOgdjCOyuujEclqDvKVaqqd26aqKo1H3oexx350P89c4Sh8UEGyyVteaeCxYx7QfbiE86pGSyfZGXJsairMGTtn9bQcSsu32aYSSStz%2BWDDhULlTwMLE8ReIXehnNjrUGDEJFanXaNJ9jC24SU1l1L0xe%2Fw88eXcCWqFvo3eUyPjlgEaHsBLrOL5UVdy200cRNg7NHRqY4f2L3rV%2FNCHUH3JVB6mqk0Qwp5Sp2QY6mAEYKfhAKoDgxUQr0FSfzUvT%2Fv1QhbH0XQL8jgvMt31Bc71K97BLI4%2FEtdkN28dz0ir%2FmqW%2BDx9FtZ3PklQL7jFEMtG2skl6bIzJyk7NitILZdOfedJsohyWxFxqM3%2B2xIVn1x1xHXlkMQ57ZA8wFx6O5pJSyqFGPEsQUKxwSgp1px%2B6ZXWXng0zznChOM2L%2FysQHzmnEMMbtw%3D%3D\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=363704c65834a6039e7eb1344bdbdc54022a9a8c1bf491bb37f06cf3b1a1a2ac",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 667,
+      "tiny_tap_targets": [
+        {
+          "selector": "#go-create",
+          "text": "Create your apology →",
+          "width": 202,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "buttons_skipped": true
+    },
+    {
+      "width": 1280,
+      "height": 800
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS cards (
+  id TEXT PRIMARY KEY,
+  to_name TEXT NOT NULL,
+  from_name TEXT NOT NULL DEFAULT '',
+  what TEXT NOT NULL DEFAULT '',
+  tone TEXT NOT NULL DEFAULT '',
+  memories TEXT NOT NULL DEFAULT '[]',
+  promises TEXT NOT NULL DEFAULT '[]',
+  letter TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);

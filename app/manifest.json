@@ -1,0 +1,25 @@
+{
+  "title": "Say Sorry Card Maker",
+  "summary": "Stores apology cards so each one can be opened from its own private link.",
+  "refresh": null,
+  "sources": [],
+  "actions": {
+    "create_card": {
+      "example": {
+        "id": "exAmple7Kq2",
+        "to": "Riya",
+        "from": "Aman",
+        "what": "I forgot our plans and didn't call",
+        "tone": "Sincere",
+        "memories": [{ "text": "Our late-night chai run after exams", "photo": "" }],
+        "promises": ["I'll always call if I'm late"],
+        "letter": "Riya,\n\nI'm sorry. I'll do better.\n\nSincerely,"
+      },
+      "visitors": true
+    },
+    "get_card": {
+      "example": { "id": "exAmple7Kq2" },
+      "visitors": true
+    }
+  }
+}
